@@ -52,6 +52,10 @@
           "palette": "system"
         },
         {
+          "autoCheckUpdates": false,
+          "id": "io.github.fross100.omaplug"
+        },
+        {
           "id": "omarchy.keyboard-layout"
         },
         {
@@ -71,10 +75,6 @@
         },
         {
           "id": "omarchy.power"
-        },
-        {
-          "autoCheckUpdates": false,
-          "id": "io.github.fross100.omaplug"
         },
         {
           "id": "ares.shutdown"
