@@ -72,3 +72,8 @@ hl.config({
   },
 })
 -- <<< omaland managed block <<<
+
+-- See-through file manager and VS Code. The terminal sets its own in foot.ini,
+-- and browsers stay opaque.
+o.transparent_window("folio", "0.85 0.8")
+o.transparent_window("com\\.microsoft\\.VSCode", "0.88 0.84")

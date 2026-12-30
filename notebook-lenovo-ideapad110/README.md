@@ -10,6 +10,7 @@ Celeron N3060 (2 núcleos), 4 GB de RAM DDR3, SSD de 120 GB, tela 1366x768.
 - Sem dock, ditado, web apps, Game Vibes, Neovim, Docker, Postgres, pgAdmin e ferramentas de dev.
 - Só o foot como terminal.
 - Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
+- Terminal (`foot.ini`), gerenciador de arquivos e VS Code (`looknfeel.lua`) transparentes, sem blur.
 - Mouse e touchpad sem aceleração.
 - Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
 - Botão do menu em forma de O (`ares.o`) e prompt com usuário, pasta e git (`starship.toml`).
