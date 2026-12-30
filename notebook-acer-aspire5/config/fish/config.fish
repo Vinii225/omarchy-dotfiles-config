@@ -69,10 +69,10 @@ abbr -a gcm 'git commit -m'
 abbr -a gcam 'git commit -a -m'
 abbr -a gcad 'git commit -a --amend'
 
-# fastfetch with the animated O
+# fastfetch with the animated helmet
 function fastfetch
     if test (count $argv) -eq 0
-        omarchy-o
+        ares-fetch
     else
         command fastfetch $argv
     end

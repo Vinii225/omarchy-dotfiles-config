@@ -11,7 +11,7 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
 - Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
 - Botão do menu em forma de O (`ares.o`) e prompt com usuário, pasta e git (`starship.toml`).
-- `fastfetch` com um O animado nas cores do tema (`local/bin/omarchy-o`).
+- `fastfetch` com o elmo de Ares animado nas cores do tema (`local/bin/ares-fetch`).
 - 8 áreas de trabalho sempre na barra (`hyprland.lua`).
 - Mouse e touchpad sem aceleração (`input.lua`).
 - Terminal (`foot.ini`), gerenciador de arquivos e VS Code (`looknfeel.lua`) transparentes, sem blur.
@@ -21,7 +21,7 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
 - VS Code como editor padrão e do git, com o tema que o Omarchy gera, sem extensão nem internet (`hooks/theme-set.d/30-vscode-theme`) e menos extensões que o PC.
-- Tema Rose Pine.
+- Tema Vantablack.
 
 ## Restaurar
 
@@ -30,7 +30,7 @@ Dentro desta pasta:
 ```bash
 cp -r config/. ~/.config/
 mkdir -p ~/.local/bin && cp local/bin/* ~/.local/bin/
-echo 'fastfetch() { if (( $# == 0 )); then omarchy-o; else command fastfetch "$@"; fi; }' >> ~/.bashrc
+echo 'fastfetch() { if (( $# == 0 )); then ares-fetch; else command fastfetch "$@"; fi; }' >> ~/.bashrc
 while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done < plugins.txt
 
 sudo systemctl disable --now docker.socket docker.service cups.path cups.socket cups.service

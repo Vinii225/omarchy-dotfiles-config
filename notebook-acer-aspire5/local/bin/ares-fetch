@@ -1,0 +1,302 @@
+#!/usr/bin/python3 -I
+"""fastfetch with the helmet of Ares. It plays once, then stays still."""
+import fcntl, hashlib, json, math, os, re, select, shutil, struct, subprocess, sys, termios, time
+
+FULL_WIDTH = 54           # the boxes in o-full.jsonc
+GROW, SHINE, FPS = 0.6, 0.7, 30   # seconds to appear, seconds of light
+GAP = 5
+HOME = os.path.expanduser("~")
+CONFIGS = HOME + "/.config/fastfetch/"
+
+
+def layout():
+    """(config, helmet size in pixels, text rows) that fit this terminal."""
+    columns, height = shutil.get_terminal_size()
+    for name, size, width in (("o-full.jsonc", 32, FULL_WIDTH), ("o.jsonc", 22, 40)):
+        try:
+            with open(CONFIGS + name) as f:
+                rows = max(size // 2, len(json.load(f)["modules"]))
+        except (OSError, ValueError):
+            continue
+        if columns >= size + 2 + GAP + width and height >= rows + 3:
+            return CONFIGS + name, size, rows
+    return CONFIGS + "o.jsonc", 0, 0
+
+
+CONFIG, SIZE, ROWS = layout()
+TOP = (ROWS - SIZE // 2) // 2   # the helmet sits in the middle of the text
+
+
+def theme():
+    found = {"accent": "#89b4fa", "magenta": "#cba6f7", "background": "#1e1e2e"}
+    try:
+        with open(HOME + "/.local/state/omarchy/current/theme/colors.toml") as f:
+            for key, value in re.findall(r'^(\w+)\s*=\s*"(#[0-9a-fA-F]{6})"', f.read(), re.M):
+                found[key] = value
+    except OSError:
+        pass
+    return [tuple(int(found[k][i:i + 2], 16) for i in (1, 3, 5)) for k in ("accent", "magenta", "background")]
+
+
+def mix(a, b, t):
+    return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+ACCENT, SECOND, BACK = theme()
+# The drawing. Its colors are only names for the parts: red is the crest, green
+# the helmet's lit half and blue its dark half. The theme gives the real ones.
+SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <mask id="feathers">
+      <rect width="200" height="200" fill="#fff"/>
+      <g stroke="#000" stroke-width="2.6" stroke-linecap="round">
+        <path d="M100 38V12M88 39.500 80 13M112 39.500 120 13M77 44 62 21M123 44 138 21M67.500 51.500 49 34M132.500 51.500 151 34M57 60 40 51M143 60 160 51"/>
+      </g>
+    </mask>
+    <mask id="face">
+      <rect width="200" height="200" fill="#fff"/>
+      <path fill="#000" d="M59 101C70 96 86 99 94 109V139L100 148 106 139V109C114 99 130 96 141 101C138 115 127 123 113 124L114 152 108 200H92L86 152 87 124C73 123 62 115 59 101Z"/>
+      <path fill="none" stroke="#000" stroke-width="2.600" stroke-linecap="round" d="M54 89C68 82 88 85 100 97C112 85 132 82 146 89"/>
+    </mask>
+  </defs>
+  <path id="crest" fill="#f0f" mask="url(#feathers)" d="M100 3C58 3 33 32 33 72L52 80C54 58 74 46 100 46C126 46 146 58 148 80L167 72C167 32 142 3 100 3Z"/>
+  <path id="helmet" fill="#0f0" mask="url(#face)" d="M100 51C70 51 53 70 51 98L48 142C48 163 62 184 89 197H111C138 184 152 163 152 142L149 98C147 70 130 51 100 51Z"/>
+  <g mask="url(#face)"><path id="shade" fill="#00f" d="M100 51V197H111C138 184 152 163 152 142L149 98C147 70 130 51 100 51Z"/></g>
+</svg>"""
+PARTS = (SECOND, ACCENT, mix(ACCENT, (0, 0, 0), 0.2))
+CACHE = os.environ.get("XDG_CACHE_HOME", HOME + "/.cache") + "/ares-fetch/"
+VERSION = hashlib.md5(SVG.encode()).hexdigest()[:8]
+
+
+def drawn(side):
+    """The drawing at side x side pixels: (x, y, part, cover, across, when)."""
+    png = subprocess.run(["rsvg-convert", "-w", str(side), "-h", str(side)],
+                         input=SVG.encode(), stdout=subprocess.PIPE, check=True).stdout
+    raw = subprocess.run(["magick", "png:-", "-depth", "8", "rgba:-"],
+                         input=png, stdout=subprocess.PIPE, check=True).stdout
+    found = []
+    for y in range(side):
+        for x in range(side):
+            r, g, b, alpha = raw[(y * side + x) * 4:(y * side + x) * 4 + 4]
+            if alpha < 20:
+                continue
+            part = max(range(3), key=(r, g, b).__getitem__)
+            u, v = (x + 0.5) / side, (y + 0.5) / side
+            # the light runs diagonally, 0 at the top left to 1
+            across = min(0.9999, (u + v) / 2)
+            # when it appears, 0 to 1: the helmet from the top down while the
+            # crest opens like a fan from the middle
+            when = (v - 0.25) / 0.75 if part else abs(math.atan2(u - 0.5, 0.42 - v)) / 1.75
+            found.append((x, y, part, alpha / 255, across, min(1, max(0, when))))
+    return found
+
+
+def shown_at(grown, when):
+    """How much of a pixel is there; the moving border is soft."""
+    return min(1, max(0, (grown * 1.12 - when) / 0.12))
+
+
+def light_at(t):
+    return None if t is None or t < GROW else (t - GROW) / SHINE * 1.5 - 0.25
+
+
+def paint_color(part, across, cover, light):
+    glow = 0 if light is None else max(0, 1 - abs(across - light) / 0.16) ** 2
+    return mix(BACK, mix(PARTS[part], (255, 255, 255), glow * 0.6), cover)
+
+
+def grown_at(t):
+    return 1 if t is None else 1 - (1 - min(1, t / GROW)) ** 2
+
+
+def pixels(drawing, t):
+    """Colors at t seconds, for terminals without images."""
+    grown, light = grown_at(t), light_at(t)
+    return {(x, y): paint_color(part, across, cover * shown_at(grown, when), light)
+            for x, y, part, cover, across, when in drawing if cover * shown_at(grown, when) > 0.3}
+
+
+def cell():
+    """A terminal cell in screen pixels, or None where images don't work."""
+    if os.environ.get("TMUX"):   # says yes to images, then may not show them
+        return None
+    try:
+        rows, cols, w, h = struct.unpack("4H", fcntl.ioctl(1, termios.TIOCGWINSZ, bytes(8)))
+    except OSError:
+        return None
+    if not (rows and cols and w and h) or not sys.stdin.isatty():
+        return None
+    saved = termios.tcgetattr(0)
+    raw = termios.tcgetattr(0)
+    raw[3] &= ~(termios.ECHO | termios.ICANON)
+    termios.tcsetattr(0, termios.TCSANOW, raw)
+    answer = b""
+    try:
+        os.write(1, b"\033[c")   # what can you do? 4 is sixel images
+        while not answer.endswith(b"c") and select.select([0], [], [], 0.2)[0]:
+            answer += os.read(0, 64)
+    finally:
+        termios.tcsetattr(0, termios.TCSANOW, saved)
+    found = re.search(rb"\033\[\?([0-9;]*)c", answer)
+    return (w // cols, h // rows) if found and b"4" in found[1].split(b";") else None
+
+
+# The image's palette: solid pixels by part and position along the diagonal,
+# then soft edges by part, position and cover. Light and theme only change these
+# colors, so the shapes are worked out once and kept in ~/.cache.
+STEPS, EDGE_STEPS, COVERS = 56, 4, 7
+FRAMES = 14
+
+
+def shape(side, drawing, grown):
+    """Sixel data for the palette above."""
+    bands = [{} for _ in range((side + 5) // 6)]
+    for x, y, part, cover, across, when in drawing:
+        cover *= shown_at(grown, when)
+        if cover <= 0.08:
+            continue
+        if cover >= 0.99:
+            index = part * STEPS + int(across * STEPS)
+        else:
+            index = 3 * STEPS + (part * EDGE_STEPS + int(across * EDGE_STEPS)) * COVERS + int(cover * COVERS)
+        row = bands[y // 6].setdefault(index, {})
+        row[x] = row.get(x, 0) | 1 << y % 6
+    lines = []
+    for used in bands:
+        parts = []
+        for index, row in used.items():
+            text = "".join(chr(63 + row.get(x, 0)) for x in range(max(row) + 1))
+            parts.append("#%d" % index + re.sub(r"(.)\1{3,}", lambda m: "!%d%s" % (len(m[0]), m[1]), text))
+        lines.append("$".join(parts))
+    return "-".join(lines)
+
+
+def cached(name, make):
+    path = CACHE + "%s-%s.json" % (name, VERSION)
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        pass
+    made = make()
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        with open("%s.%d" % (path, os.getpid()), "w") as f:
+            json.dump(made, f)
+        os.replace(f.name, path)
+    except OSError:
+        pass
+    return made
+
+
+def shapes(side):
+    """Every step of the helmet appearing."""
+    import multiprocessing
+    drawing = drawn(side)
+    with multiprocessing.get_context("fork").Pool() as pool:
+        return pool.starmap(shape, [(side, drawing, (i + 1) / FRAMES) for i in range(FRAMES)])
+
+
+def image(made, side, t):
+    """The helmet at t seconds as a sixel image; None is the finished one."""
+    light = light_at(t)
+    palette = [paint_color(p, (i + 0.5) / STEPS, 1, light) for p in range(3) for i in range(STEPS)]
+    palette += [paint_color(p, (i + 0.5) / EDGE_STEPS, (n + 0.5) / COVERS, light)
+                for p in range(3) for i in range(EDGE_STEPS) for n in range(COVERS)]
+    colors = "".join("#%d;2;%d;%d;%d" % ((i,) + tuple(round(v / 2.55) for v in c)) for i, c in enumerate(palette))
+    step = min(FRAMES - 1, int(grown_at(t) * FRAMES))
+    return '\033P0;1q"1;1;%d;%d' % (side, side) + colors + made[step] + "\033\\"
+
+
+def frame(drawing, t):
+    """The helmet at t seconds as terminal lines."""
+    shown = pixels(drawing, t)
+    lines = []
+    for row in range(SIZE // 2):
+        line = "  "
+        for x in range(SIZE):
+            top, low = shown.get((x, row * 2)), shown.get((x, row * 2 + 1))
+            if top and low:
+                line += "\033[38;2;%d;%d;%d;48;2;%d;%d;%dm▀\033[0m" % (top + low)
+            elif top:
+                line += "\033[38;2;%d;%d;%dm▀\033[0m" % top
+            elif low:
+                line += "\033[38;2;%d;%d;%dm▄\033[0m" % low
+            else:
+                line += " "
+        lines.append(line)
+    return lines
+
+
+def align(line):
+    """fastfetch jumps to a screen column after the key; pad with spaces instead."""
+    line = re.sub(r"\033\[\??[0-9;]*[A-FH-Zhl]", "", line)
+    key, jump, value = line.partition("\033[15G")
+    if jump:
+        line = key + " " * (14 - len(re.sub(r"\033\[[0-9;]*m", "", key))) + value
+    return line
+
+
+def main():
+    if not SIZE or not sys.stdout.isatty():
+        os.execvp("fastfetch", ["fastfetch", "-c", CONFIG])
+    size = cell()
+    try:
+        if size:
+            side = min(SIZE * size[0], SIZE // 2 * size[1]) - 2
+            made = cached(str(side), lambda: shapes(side))
+            # Centered in the space the blocks would take, without leaving it
+            indent = 2 + (SIZE * size[0] - side) // 2 // size[0]
+        else:
+            drawing = cached("blocks-%d" % SIZE, lambda: drawn(SIZE))
+    except (OSError, subprocess.CalledProcessError):   # no rsvg-convert or magick
+        os.execvp("fastfetch", ["fastfetch", "-c", CONFIG])
+    info = subprocess.Popen(["fastfetch", "-c", CONFIG, "--pipe", "false"],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, text=True)
+    out, saved = sys.stdout, None
+    if sys.stdin.isatty():
+        saved = termios.tcgetattr(0)
+        quiet = termios.tcgetattr(0)
+        quiet[3] &= ~termios.ECHO
+        termios.tcsetattr(0, termios.TCSANOW, quiet)
+
+    def paint(t):
+        if size:
+            out.write("\033[?2026h\0337\033[%dA\r\033[%dC" % (ROWS - TOP, indent)
+                      + image(made, side, t) + "\0338\033[?2026l")
+            out.flush()
+            return
+        out.write("\033[%dA" % (ROWS - TOP) + "".join("\r" + line + "\n" for line in frame(drawing, t)))
+        below = ROWS - TOP - SIZE // 2
+        out.write("\033[%dB\r" % below if below else "")
+        out.flush()
+
+    def write_info():
+        lines = [align(line) for line in info.communicate()[0].rstrip("\n").split("\n")[:ROWS]]
+        out.write("\033[%dA" % ROWS)
+        for i in range(ROWS):
+            out.write("\r\033[%dC%s\033[0m\n" % (SIZE + 2 + GAP, lines[i] if i < len(lines) else ""))
+
+    try:
+        out.write("\033[?25l\033[?7l\n" + "\n" * ROWS)
+        start, written = time.monotonic(), False
+        while (t := time.monotonic() - start) < GROW + SHINE:
+            paint(t)
+            if not written and info.poll() is not None:
+                write_info()
+                written = True
+            time.sleep(1 / FPS)
+        paint(None)
+        if not written:
+            write_info()
+    except KeyboardInterrupt:
+        info.kill()
+    finally:
+        out.write("\033[0m\033[?7h\033[?25h\n")
+        out.flush()
+        if saved:
+            termios.tcsetattr(0, termios.TCSANOW, saved)
+
+
+if __name__ == "__main__":
+    main()
