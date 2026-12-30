@@ -46,3 +46,6 @@ linux-omarchy-xpadneo
 xpadneo
 asdcontrol
 bolt
+neovim
+omarchy-nvim
+tree-sitter-cli
