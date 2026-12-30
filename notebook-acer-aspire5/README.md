@@ -19,7 +19,7 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Firefox descarrega abas quando falta RAM (`firefox/user.js`).
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
-- VS Code como editor padrão e do git.
+- VS Code como editor padrão e do git, com as cores seguindo o tema do Omarchy.
 - Tema Everforest.
 
 ## Restaurar
@@ -42,6 +42,7 @@ omarchy pkg add ttf-cascadia-mono-nerd visual-studio-code-bin spotify discord
 
 omarchy default browser firefox
 omarchy default editor code
+code --install-extension sainnhe.everforest   # o tema que o Omarchy indica saiu da loja
 omarchy font set "CaskaydiaMono Nerd Font Mono"
 git config --global core.editor "code --wait"
 

@@ -1,9 +1,6 @@
 {
     // Aparência
     "workbench.colorTheme": "Everforest Dark",
-    "workbench.colorCustomizations": {
-        "editorIndentGuide.activeBackground1": "#3498db"
-    },
     "window.density.layout": "compact",
     "chat.viewSessions.orientation": "stacked",
 
@@ -33,7 +30,7 @@
 
     // Atualizações e telemetria (o pacman atualiza o VS Code)
     "update.mode": "none",
-    "extensions.autoUpdate": false,
+    "extensions.autoUpdate": "off",
     "telemetry.telemetryLevel": "off",
     "redhat.telemetry.enabled": false,
     "workbench.enableExperiments": false,
@@ -63,7 +60,7 @@
     "better-comments.tags": [
         {
             "tag": "info",
-            "color": "#3498db",
+            "color": "var(--vscode-textLink-foreground)",
             "strikethrough": false,
             "underline": false,
             "backgroundColor": "transparent",
@@ -72,7 +69,7 @@
         },
         {
             "tag": "todo",
-            "color": "#3498db",
+            "color": "var(--vscode-textLink-foreground)",
             "strikethrough": false,
             "underline": false,
             "backgroundColor": "transparent",
@@ -107,5 +104,6 @@
 
     // IA
     "github.copilot.enable": { "*": false },
-    "claudeCode.preferredLocation": "panel"
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.newLook": true
 }
