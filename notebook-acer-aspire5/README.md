@@ -21,7 +21,7 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
 - VS Code como editor padrão e do git, com o tema que o Omarchy gera, sem extensão nem internet (`hooks/theme-set.d/30-vscode-theme`) e menos extensões que o PC.
-- Tema Ristretto.
+- Tema Rose Pine.
 
 ## Restaurar
 

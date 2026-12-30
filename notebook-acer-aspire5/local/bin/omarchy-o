@@ -3,7 +3,7 @@
 import json, math, os, re, shutil, subprocess, sys, termios, time
 
 FULL_WIDTH = 54           # the boxes in o-full.jsonc
-DRAW, SHINE, FPS = 0.8, 0.8, 24
+GROW, SHINE, FPS = 0.55, 0.65, 30
 GAP = 5
 HOME = os.path.expanduser("~")
 CONFIGS = HOME + "/.config/fastfetch/"
@@ -44,32 +44,36 @@ def mix(a, b, t):
 
 
 ACCENT, SECOND, BACK = theme()
+MIDDLE, HALF = (OUTER + INNER) / 2, (OUTER - INNER) / 2
 PIXELS = {}
 for y in range(SIZE):
     for x in range(SIZE):
         dx, dy = x - (SIZE - 1) / 2, y - (SIZE - 1) / 2
-        r = math.hypot(dx, dy)
-        cover = min(1, max(0, OUTER - r + 0.5)) * min(1, max(0, r - INNER + 0.5))
-        if cover > 0.15:
-            # 0 at the top, clockwise to 1; the color runs diagonally
-            turn = (math.atan2(dx, -dy) / math.tau) % 1
-            PIXELS[x, y] = turn, cover, mix(ACCENT, SECOND, (dx + dy) / SIZE / 1.4 + 0.5)
+        away = abs(math.hypot(dx, dy) - MIDDLE)
+        if away < HALF + 0.5:
+            # the color and the light both run diagonally, 0 at the top left to 1
+            across = (dx + dy) / SIZE / 1.4 + 0.5
+            PIXELS[x, y] = away, across, mix(ACCENT, SECOND, across)
+
+
+def pixels(t):
+    """The O's colors at t seconds; None is the finished one. Nothing turns:
+    a thin ring swells to full width, then one band of light crosses it."""
+    grown = 1 if t is None else 1 - (1 - min(1, t / GROW)) ** 3
+    light = None if t is None or t < GROW else (t - GROW) / SHINE * 1.6 - 0.3
+    shown = {}
+    for at, (away, across, color) in PIXELS.items():
+        cover = min(1, max(0, HALF * grown - away + 0.5)) * min(1, 0.25 + grown)
+        if cover <= 0.15:
+            continue
+        glow = 0 if light is None else max(0, 1 - abs(across - light) / 0.2) ** 2
+        shown[at] = mix(BACK, mix(color, (255, 255, 255), glow * 0.7), cover)
+    return shown
 
 
 def frame(t):
-    """The O at t seconds; None is the finished one."""
-    draw = 1 if t is None else 1 - (1 - min(1, t / DRAW)) ** 2
-    shine = None if t is None or t < DRAW else (t - DRAW) / SHINE
-    shown = {}
-    for at, (turn, cover, color) in PIXELS.items():
-        if turn > draw:
-            continue
-        glow = 0
-        if t is not None and draw < 1:
-            glow = max(0, 1 - (draw - turn) / 0.18)
-        elif shine is not None:
-            glow = max(0, 1 - abs(turn - (shine * 1.4 - 0.2)) / 0.16)
-        shown[at] = mix(BACK, mix(color, (255, 255, 255), glow * 0.75), cover)
+    """The O at t seconds as terminal lines."""
+    shown = pixels(t)
     lines = []
     for row in range(SIZE // 2):
         line = "  "
@@ -123,7 +127,7 @@ def main():
     try:
         out.write("\033[?25l\033[?7l\n" + "\n" * ROWS)
         start, written = time.monotonic(), False
-        while (t := time.monotonic() - start) < DRAW + SHINE:
+        while (t := time.monotonic() - start) < GROW + SHINE:
             paint(t)
             if not written and info.poll() is not None:
                 write_info()
