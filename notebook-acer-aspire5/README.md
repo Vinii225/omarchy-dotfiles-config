@@ -14,12 +14,13 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - `fastfetch` com um O animado nas cores do tema (`local/bin/omarchy-o`).
 - 8 áreas de trabalho sempre na barra (`hyprland.lua`).
 - Mouse e touchpad sem aceleração (`input.lua`).
+- Terminal (`foot.ini`) e gerenciador de arquivos (`looknfeel.lua`) meio transparentes, sem blur.
 - Economia de energia automática na bateria.
 - Firefox descarrega abas quando falta RAM (`firefox/user.js`).
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
 - VS Code como editor padrão e do git.
-- Tema Last Horizon.
+- Tema Everforest.
 
 ## Restaurar
 

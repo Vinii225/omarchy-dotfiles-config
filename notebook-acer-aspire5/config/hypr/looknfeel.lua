@@ -60,3 +60,7 @@ hl.config({
   general = { border_size = 0 },
   decoration = { rounding = 15 },
 })
+
+-- See-through file manager. The terminal sets its own in foot.ini, and
+-- browsers stay opaque.
+o.transparent_window("folio", "0.9 0.85")
