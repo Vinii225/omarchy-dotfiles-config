@@ -1,17 +1,21 @@
 # Notebook: Acer Aspire 5 (A515-54)
 
-Versão leve das minhas configs do Omarchy. Só tem o que muda em relação ao padrão.
+Versão leve das minhas configs do Omarchy, para levar para a faculdade. Só tem o que muda em relação ao padrão.
 
 Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 
 ## Diferenças para o PC
 
-- Sem animações, blur e sombras.
-- Sem plugins de terceiros na barra, Docker, Postgres e pgAdmin.
-- `Super + Shift + M` abre o Spotify no Firefox, porque os web apps do Omarchy precisam de um navegador Chromium.
-- Monitor e terminal (foot) ficam no padrão do Omarchy.
+- Sem animações, blur, sombras, protetor de tela, intros e fundos em vídeo.
+- Sem dock, ditado, web apps, Docker, Postgres e pgAdmin.
+- Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
+- Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
+- Economia de energia automática na bateria.
+- Firefox descarrega abas quando falta RAM (`firefox/user.js`).
+- Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
 - VS Code como editor padrão e do git.
+- Tema Vantablack.
 
 ## Restaurar
 
@@ -19,14 +23,26 @@ Dentro desta pasta:
 
 ```bash
 cp -r config/. ~/.config/
-omarchy default browser firefox
-omarchy pkg add ttf-cascadia-mono-nerd
-omarchy font set "CaskaydiaMono Nerd Font Mono"
-omarchy install editor vscode
-omarchy default editor code
-git config --global core.editor "code --wait"
-omarchy toggle animations off
+while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done < plugins.txt
+
 sudo systemctl disable --now docker.socket docker.service cups.path cups.socket cups.service
-sudo pacman -Rns $(cat pacotes-removidos.txt)
+omarchy pkg drop $(cat pacotes-removidos.txt)
+omarchy webapp remove all
+omarchy pkg add ttf-cascadia-mono-nerd visual-studio-code-bin spotify discord
+
+omarchy default browser firefox
+omarchy default editor code
+omarchy font set "CaskaydiaMono Nerd Font Mono"
+git config --global core.editor "code --wait"
+
+omarchy toggle animations off
+omarchy theme bg intro disable
+omarchy toggle screensaver   # alterna: rodar uma vez só
+systemctl --user disable --now owed.service
+omarchy powerprofiles set battery power-saver
+omarchy powerprofiles set autodetect
+
+# Abrir o Firefox uma vez antes, para o perfil existir
+cp firefox/user.js ~/.config/mozilla/firefox/*.default-release/
 hyprctl reload
 ```

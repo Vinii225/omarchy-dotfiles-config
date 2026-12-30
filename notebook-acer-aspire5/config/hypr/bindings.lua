@@ -29,6 +29,9 @@
 
 -- Apps
 o.bind("SUPER + ALT + RETURN", "Tmux", { omarchy = "terminal-tmux" })
-o.bind("SUPER + SHIFT + M", "Music", "uwsm-app -- firefox --new-window https://open.spotify.com")
-o.bind("SUPER + SHIFT + D", "Discord", "uwsm-app -- firefox --new-window https://discord.com/channels/@me")
+o.bind("SUPER + SHIFT + M", "Music", { omarchy = "spotify" })
+o.bind("SUPER + SHIFT + D", "Discord", "omarchy-launch-or-focus discord \"uwsm-app -- discord\"")
 o.bind("SUPER + SHIFT + G", "GitHub", "uwsm-app -- firefox --new-window https://github.com")
+
+-- Herdr is not installed.
+hl.unbind("SUPER + CTRL + K")

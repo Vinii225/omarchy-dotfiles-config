@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "ares.shutdown",
+  "name": "Shutdown button",
+  "version": "1.0.0",
+  "author": "ares",
+  "description": "Opens the system menu: shutdown, reboot, suspend, lock",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Shutdown button", "description": "Opens the system menu", "category": "System", "allowMultiple": false, "defaultSection": "right" }
+}

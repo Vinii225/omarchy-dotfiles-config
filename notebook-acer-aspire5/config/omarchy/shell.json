@@ -1,32 +1,18 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 150,
-    "lock": 300
-  },
   "bar": {
-    "position": "top",
     "background": "none",
     "layout": {
-      "left": [
+      "center": [
         {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "omarchy.workspaces"
+          "format": "ddd d MMM h:mm AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "centerBegin": [
         {
           "id": "omarchy.indicators"
-        }
-      ],
-      "center": [
-        {
-          "id": "omarchy.clock",
-          "format": "ddd d MMM h:mm AP",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "centerEnd": [
@@ -37,12 +23,33 @@
           "id": "omarchy.system-update"
         }
       ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        },
+        {
+          "adaptiveLayout": true,
+          "albumArtSize": 20,
+          "id": "crmne.mpris",
+          "maxCharacters": 50,
+          "maxLabelWidth": 400,
+          "showAlbumArt": true,
+          "showArtist": true,
+          "showControls": true
+        }
+      ],
       "right": [
         {
           "id": "omarchy.tray"
         },
         {
-          "id": "omarchy.camera"
+          "collapsed": false,
+          "id": "io.github.alexmirkovic99-hue.system-stats",
+          "intervalMs": 5000,
+          "palette": "system"
         },
         {
           "id": "omarchy.keyboard-layout"
@@ -60,28 +67,53 @@
           "id": "omarchy.network"
         },
         {
-          "id": "omarchy.monitor"
+          "id": "corico.monitor"
         },
         {
           "id": "omarchy.power"
+        },
+        {
+          "autoCheckUpdates": false,
+          "id": "io.github.fross100.omaplug"
+        },
+        {
+          "id": "ares.shutdown"
         }
       ],
       "tray": []
-    }
+    },
+    "position": "top"
   },
+  "cloneSourceRestores": [
+    "corico.monitor"
+  ],
+  "disabledPlugins": [
+    "omarchy.monitor"
+  ],
   "dock": {
-    "position": "bottom",
     "background": "auto",
     "pinned": [
       "folio",
       "omarchy-browser",
       "omarchy-terminal",
-      "omarchy-agent",
-      "omacalc",
-      "omawrite",
-      "cliamp",
-      "Game Vibes"
-    ]
+      "com.microsoft.VSCode",
+      "spotify",
+      "omarchy-agent"
+    ],
+    "position": "bottom",
+    "visibility": "off"
   },
-  "plugins": []
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [
+    {
+      "id": "bobbynicholas.omaland"
+    },
+    {
+      "id": "io.github.smoothpixels.cursor-accent"
+    }
+  ],
+  "version": 1
 }
