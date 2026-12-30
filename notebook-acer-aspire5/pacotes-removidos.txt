@@ -1,0 +1,15 @@
+superwhisper-bin
+docker
+docker-buildx
+docker-compose
+ufw-docker
+podman
+cups
+cups-filters
+cups-pk-helper
+system-config-printer
+libreoffice-fresh
+obsidian
+pinta
+google-chrome
+amd-ucode
