@@ -1,0 +1,13 @@
+{ "workbench.colorTheme": "Omarchy",
+  "update.mode": "none",
+  "telemetry.telemetryLevel": "off",
+  "editor.minimap.enabled": false,
+  "workbench.enableExperiments": false,
+  "extensions.autoUpdate": false,
+  "git.autofetch": false,
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/target/**": true,
+    "**/.git/objects/**": true
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "bar": {
+    "background": "none",
+    "layout": {
+      "center": [
+        {
+          "format": "ddd d MMM h:mm AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        },
+        {
+          "adaptiveLayout": true,
+          "albumArtSize": 20,
+          "id": "crmne.mpris",
+          "maxCharacters": 50,
+          "maxLabelWidth": 400,
+          "showAlbumArt": true,
+          "showArtist": true,
+          "showControls": true
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "collapsed": false,
+          "id": "io.github.alexmirkovic99-hue.system-stats",
+          "intervalMs": 5000,
+          "palette": "system"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "corico.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        },
+        {
+          "autoCheckUpdates": false,
+          "id": "io.github.fross100.omaplug"
+        },
+        {
+          "id": "ares.shutdown"
+        }
+      ],
+      "tray": []
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "corico.monitor"
+  ],
+  "disabledPlugins": [
+    "omarchy.monitor"
+  ],
+  "dock": {
+    "background": "auto",
+    "pinned": [
+      "folio",
+      "omarchy-browser",
+      "omarchy-terminal",
+      "com.microsoft.VSCode",
+      "spotify",
+      "omarchy-agent"
+    ],
+    "position": "bottom",
+    "visibility": "off"
+  },
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [
+    {
+      "id": "bobbynicholas.omaland"
+    },
+    {
+      "id": "io.github.smoothpixels.cursor-accent"
+    }
+  ],
+  "version": 1
+}

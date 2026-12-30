@@ -1,0 +1,46 @@
+# Notebook: Lenovo IdeaPad 110 (110-15IBR)
+
+Versão bem leve das minhas configs do Omarchy. Só tem o que muda em relação ao PC.
+
+Celeron N3060 (2 núcleos), 4 GB de RAM DDR3, SSD de 120 GB, tela 1366x768.
+
+## Diferenças para o PC
+
+- Sem animações, blur, sombras, protetor de tela, intros e fundos em vídeo.
+- Sem dock, ditado, web apps, Docker, Postgres, pgAdmin e ferramentas de dev.
+- Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
+- Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
+- Firefox ajustado para gastar menos RAM (`firefox/user.js`).
+- Monitor no padrão do Omarchy. Tema `wallhaven-3z2med`, com o wallpaper reduzido para o tamanho da tela.
+- Spotify nativo e VS Code como editor do git.
+
+## Restaurar
+
+Dentro desta pasta:
+
+```bash
+cp -r config/. ~/.config/
+cp -r ../config/omarchy/themes/wallhaven-3z2med ~/.config/omarchy/themes/
+cp ../home/XCompose ~/.XCompose
+while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done < plugins.txt
+
+omarchy pkg drop $(cat pacotes-removidos.txt)
+omarchy webapp remove all
+omarchy pkg add ttf-cascadia-mono-nerd visual-studio-code-bin spotify
+
+omarchy default browser firefox
+omarchy font set "CaskaydiaMono Nerd Font Mono"
+magick ../config/omarchy/themes/wallhaven-3z2med/backgrounds/wallhaven-3z2med.jpg -resize '1366x768^' \
+  ~/.config/omarchy/themes/wallhaven-3z2med/backgrounds/wallhaven-3z2med.jpg
+omarchy theme set wallhaven-3z2med
+git config --global core.editor "code --wait"
+
+omarchy toggle animations off
+omarchy theme bg intro disable
+omarchy toggle screensaver   # alterna: rodar uma vez só
+systemctl --user disable --now owed.service
+
+# Abrir o Firefox uma vez antes, para o perfil existir
+cp firefox/user.js ~/.config/mozilla/firefox/*.default-release/
+hyprctl reload
+```
