@@ -10,7 +10,7 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Sem dock, ditado, web apps, Game Vibes, LocalSend, Docker, Postgres, pgAdmin e ferramentas de dev.
 - Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
 - Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
-- Botão do menu em forma de O (`ares.o`) e prompt com usuário, pasta e git (`starship.toml`).
+- Botão do menu com o elmo de Ares (`ares.o`) e prompt com usuário, pasta e git (`starship.toml`).
 - `fastfetch` com o elmo de Ares animado nas cores do tema (`local/bin/ares-fetch`).
 - 8 áreas de trabalho sempre na barra (`hyprland.lua`).
 - Mouse e touchpad sem aceleração (`input.lua`).
