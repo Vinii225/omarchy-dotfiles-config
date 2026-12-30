@@ -43,3 +43,13 @@ asdcontrol
 bolt
 xpadneo
 linux-omarchy-xpadneo
+cmake
+uv
+playwright-cli
+python-poetry-core
+postgresql-libs
+mariadb-libs
+tree-sitter-cli
+usage
+neovim
+omarchy-nvim
