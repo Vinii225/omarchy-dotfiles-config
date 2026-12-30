@@ -1,33 +1,17 @@
 #!/bin/bash
-# Keep VS Code on the system theme, also without internet. When the extension
-# a theme asks for isn't installed, use the theme Omarchy generates locally.
-settings=${VSCODE_SETTINGS:-$HOME/.config/Code/User/settings.json}
-extensions=${VSCODE_EXTENSIONS_DIR:-$HOME/.vscode/extensions}
-theme=${OMARCHY_THEME_DIR:-$HOME/.local/state/omarchy/current/theme}
-[[ -f $settings ]] || exit 0
+# VS Code always uses the theme Omarchy generates on this machine, for every
+# theme: no marketplace extensions and no internet. Omarchy prefers a theme's
+# extension when vscode.json names one, so its own step is off through the
+# skip-vscode-theme-changes toggle and runs here without that file.
+theme=$HOME/.local/state/omarchy/current/theme
+skip=$HOME/.local/state/omarchy/toggles/skip-vscode-theme-changes
+settings=$HOME/.config/Code/User/settings.json
+[[ -f $theme/vscode-theme.json && -f $settings ]] || exit 0
 
-name=$(jq -r '.name // empty' "$theme/vscode.json" 2>/dev/null)
-id=$(jq -r '.extension // empty | ascii_downcase' "$theme/vscode.json" 2>/dev/null)
-[[ $name =~ ^[^[:cntrl:]\"\\]+$ ]] || name=""
+# Omarchy only updates the line, so make sure it is there.
+grep -qE '"workbench\.colorTheme"[[:space:]]*:' "$settings" ||
+  sed -i '0,/{/s|{|{\n    "workbench.colorTheme": "Omarchy",|' "$settings"
 
-installed=false
-if [[ -n $name && -n $id ]]; then
-  while read -r dir; do
-    [[ -d $extensions/$dir ]] && installed=true
-  done < <(jq -r --arg id "$id" '.[] | select((.identifier.id | ascii_downcase) == $id) | .relativeLocation' "$extensions/extensions.json" 2>/dev/null)
-fi
-
-if [[ $installed == "false" ]]; then
-  name=Omarchy
-  local_theme=$extensions/omarchy-theme/themes/omarchy-color-theme.json
-  # Written in place: VS Code watches this file and repaints when it changes.
-  [[ -f $theme/vscode-theme.json && -f $local_theme ]] && cat "$theme/vscode-theme.json" >"$local_theme"
-fi
-
-name=${name//&/\\&}
-name=${name//|/\\|}
-if grep -qE '"workbench\.colorTheme"[[:space:]]*:' "$settings"; then
-  sed -i -E "s|(\"workbench\.colorTheme\"[[:space:]]*:[[:space:]]*\")[^\"]*\"|\1$name\"|" "$settings"
-else
-  sed -i "0,/{/s|{|{\n    \"workbench.colorTheme\": \"$name\",|" "$settings"
-fi
+trap 'touch "$skip"' EXIT
+rm -f "$theme/vscode.json" "$skip"
+omarchy-theme-set-vscode

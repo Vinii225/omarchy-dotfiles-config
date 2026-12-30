@@ -37,6 +37,7 @@
     // Settings Sync: cada máquina fica com o seu valor nestas opções
     // e estas extensões, que só o PC usa
     "settingsSync.ignoredExtensions": [
+        "local.omarchy-theme",
         "arcticicestudio.nord-visual-studio-code",
         "bjarne.vantablack-omarchy",
         "catppuccin.catppuccin-vsc",

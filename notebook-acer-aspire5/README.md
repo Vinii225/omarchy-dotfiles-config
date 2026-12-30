@@ -15,12 +15,13 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - 8 áreas de trabalho sempre na barra (`hyprland.lua`).
 - Mouse e touchpad sem aceleração (`input.lua`).
 - Terminal (`foot.ini`), gerenciador de arquivos e VS Code (`looknfeel.lua`) transparentes, sem blur.
+- Terminal abre com fish: cores e sugestões ao digitar (`fish/config.fish`). O bash continua como shell do sistema.
 - Economia de energia automática na bateria.
 - Firefox descarrega abas quando falta RAM (`firefox/user.js`).
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
-- VS Code como editor padrão e do git, com o tema seguindo o do Omarchy mesmo sem internet (`hooks/theme-set.d/30-vscode-theme`) e menos extensões que o PC.
-- Tema Hackerman.
+- VS Code como editor padrão e do git, com o tema que o Omarchy gera, sem extensão nem internet (`hooks/theme-set.d/30-vscode-theme`) e menos extensões que o PC.
+- Tema Ristretto.
 
 ## Restaurar
 
@@ -38,7 +39,7 @@ omarchy webapp remove all
 rm -f ~/.local/share/applications/"Game Vibes.desktop"
 sudo ufw delete allow 53317/tcp
 sudo ufw delete allow 53317/udp
-omarchy pkg add ttf-cascadia-mono-nerd visual-studio-code-bin spotify discord
+omarchy pkg add ttf-cascadia-mono-nerd visual-studio-code-bin spotify discord fish
 
 omarchy default browser firefox
 omarchy default editor code
@@ -46,6 +47,7 @@ omarchy font set "CaskaydiaMono Nerd Font Mono"
 git config --global core.editor "code --wait"
 
 omarchy toggle animations off
+omarchy toggle skip-vscode-theme-changes on
 omarchy theme bg intro disable
 omarchy toggle screensaver   # alterna: rodar uma vez só
 systemctl --user disable --now owed.service
