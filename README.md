@@ -10,6 +10,8 @@ Minhas configurações do [Omarchy](https://omarchy.org/) (Arch + Hyprland).
 | `config/omarchy/` | Barra (`shell.json`), menu, hooks e tema próprio |
 | `config/{alacritty,foot,kitty,ghostty}/` | Terminais |
 | `config/btop/`, `config/mise/`, `config/starship.toml` | Ferramentas |
+| `config/git/` | Git (nome/email, `main`, libsecret, LFS) |
+| `home/XCompose` | `~/.XCompose` (Compose + espaço + n/e = nome/email) |
 | `config/systemd/user/` | Postgres que liga sob demanda e desliga ocioso |
 | `local/bin/` | Scripts do pgAdmin e do Postgres |
 | `local/share/applications/` | Atalhos de apps e itens escondidos do menu |
@@ -49,6 +51,7 @@ git add -A && git commit -m "Atualiza configs" && git push
 ```bash
 cp -r config/. ~/.config/
 cp -r local/share/applications/. ~/.local/share/applications/
+cp home/XCompose ~/.XCompose && omarchy-restart-xcompose
 while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done < plugins.txt
 hyprctl reload
 ```

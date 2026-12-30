@@ -7,9 +7,9 @@
           "id": "omarchy.indicators"
         },
         {
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
+          "format": "ddd d MMM h:mm AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
           "verticalFormat": "HH\n—\nmm"
         },
         {
@@ -50,10 +50,6 @@
           "palette": "system"
         },
         {
-          "autoCheckUpdates": true,
-          "id": "omaplug"
-        },
-        {
           "id": "omarchy.agents"
         },
         {
@@ -66,18 +62,26 @@
           "id": "omarchy.audio"
         },
         {
-          "id": "omarchy.monitor"
+          "id": "corico.monitor"
         },
         {
           "id": "omarchy.power"
+        },
+        {
+          "autoCheckUpdates": true,
+          "id": "omaplug"
         }
       ]
     },
     "position": "top",
-    "transparent": true
+    "transparent": true,
+    "pluginFolder": {
+      "widgets": []
+    }
   },
   "disabledPlugins": [
-    "omarchy.battery"
+    "omarchy.battery",
+    "omarchy.monitor"
   ],
   "idle": {
     "lock": 300,
@@ -91,5 +95,8 @@
       "id": "io.github.smoothpixels.cursor-accent"
     }
   ],
-  "version": 1
+  "version": 1,
+  "cloneSourceRestores": [
+    "corico.monitor"
+  ]
 }
