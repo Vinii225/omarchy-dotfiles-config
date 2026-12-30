@@ -7,7 +7,8 @@ Celeron N3060 (2 núcleos), 4 GB de RAM DDR3, SSD de 120 GB, tela 1366x768.
 ## Diferenças para o PC
 
 - Sem animações, blur, sombras, protetor de tela, intros e fundos em vídeo.
-- Sem dock, ditado, web apps, Docker, Postgres, pgAdmin e ferramentas de dev.
+- Sem dock, ditado, web apps, Game Vibes, Neovim, Docker, Postgres, pgAdmin e ferramentas de dev.
+- Só o foot como terminal.
 - Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
 - Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
 - Firefox ajustado para gastar menos RAM (`firefox/user.js`).
@@ -26,6 +27,9 @@ while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done 
 
 omarchy pkg drop $(cat pacotes-removidos.txt)
 omarchy webapp remove all
+rm -f ~/.local/share/applications/"Game Vibes.desktop"
+rm -rf ~/.config/{alacritty,kitty,ghostty,nvim}
+sed -i '0,/^\[Desktop Entry\]/s//[Desktop Entry]\nNoDisplay=true/' ~/.local/share/applications/foot.desktop
 omarchy pkg add ttf-cascadia-mono-nerd visual-studio-code-bin spotify
 
 omarchy default browser firefox

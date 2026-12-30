@@ -49,3 +49,4 @@ bolt
 neovim
 omarchy-nvim
 tree-sitter-cli
+kmscon
