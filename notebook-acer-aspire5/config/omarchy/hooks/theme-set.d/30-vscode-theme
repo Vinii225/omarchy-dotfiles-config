@@ -1,0 +1,18 @@
+#!/bin/bash
+# Keep VS Code on the system theme. Omarchy changes workbench.colorTheme only
+# when the line exists, and VS Code drops it when the theme is reset there.
+settings=~/.config/Code/User/settings.json
+theme=~/.local/state/omarchy/current/theme/vscode.json
+[[ -f $settings ]] || exit 0
+name=$(jq -r '.name // empty' "$theme" 2>/dev/null)
+[[ $name =~ ^[^[:cntrl:]\"\\]+$ ]] || name=Omarchy
+
+# The Everforest extension Omarchy asks for left the marketplace; this is the
+# original one, with the same theme name.
+if [[ $name == "Everforest Dark" ]] && ! compgen -G ~/.vscode/extensions/sainnhe.everforest-\* >/dev/null; then
+  code --install-extension sainnhe.everforest &>/dev/null
+fi
+
+grep -qE '"workbench\.colorTheme"[[:space:]]*:' "$settings" && exit 0
+name=${name//&/\\&}
+sed -i "0,/{/s|{|{\n    \"workbench.colorTheme\": \"${name//|/\\|}\",|" "$settings"

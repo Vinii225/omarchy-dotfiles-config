@@ -1,6 +1,5 @@
 {
-    // Aparência
-    "workbench.colorTheme": "Everforest Dark",
+    "workbench.colorTheme": "Ship at Sea",
     "window.density.layout": "compact",
     "chat.viewSessions.orientation": "stacked",
 
@@ -36,6 +35,39 @@
     "workbench.enableExperiments": false,
 
     // Settings Sync: cada máquina fica com o seu valor nestas opções
+    // e estas extensões, que só o PC usa
+    "settingsSync.ignoredExtensions": [
+        "arcticicestudio.nord-visual-studio-code",
+        "bjarne.vantablack-omarchy",
+        "catppuccin.catppuccin-vsc",
+        "farigab.noctokai-theme",
+        "jovejonovski.ocean-green",
+        "lakshits11.best-themes-redefined",
+        "mvllow.rose-pine",
+        "oldjobobo.lumon-theme",
+        "oldjobobo.retro-82-theme",
+        "enkia.tokyo-night",
+        "qufiwefefwoyn.kanagawa",
+        "rikkarth.ship-at-sea",
+        "shadesofbuntu.flexoki-light",
+        "tahayvr.matteblack",
+        "ms-vscode.cpptools-extension-pack",
+        "ms-vscode.cpptools-themes",
+        "ms-vscode.cpp-devtools",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools",
+        "mathiasfrohlich.kotlin",
+        "fwcd.kotlin",
+        "ms-azuretools.vscode-docker",
+        "ms-azuretools.vscode-containers",
+        "ms-vscode-remote.remote-containers",
+        "vscjava.migrate-java-to-azure",
+        "ms-vscode.live-server",
+        "ms-vscode.vscode-typescript-next",
+        "kavinthaoshada.live-class-diagram",
+        "vkrsi.code-screenshot",
+        "donjayamanne.githistory"
+    ],
     "settingsSync.ignoredSettings": [
         "workbench.colorTheme",
         "editor.minimap.enabled",
