@@ -11,6 +11,8 @@ Celeron N3060 (2 núcleos), 4 GB de RAM DDR3, SSD de 120 GB, tela 1366x768.
 - Só o foot como terminal.
 - Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
 - Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
+- Botão do menu em forma de O (`ares.o`) e prompt com usuário, pasta e git (`starship.toml`).
+- `fastfetch` com um O animado nas cores do tema (`local/bin/omarchy-o`).
 - Firefox ajustado para gastar menos RAM (`firefox/user.js`).
 - Monitor no padrão do Omarchy. Tema `wallhaven-3z2med`, com o wallpaper reduzido para o tamanho da tela.
 - Spotify nativo e VS Code como editor do git.
@@ -23,6 +25,8 @@ Dentro desta pasta:
 cp -r config/. ~/.config/
 cp -r ../config/omarchy/themes/wallhaven-3z2med ~/.config/omarchy/themes/
 cp ../home/XCompose ~/.XCompose
+mkdir -p ~/.local/bin && cp local/bin/* ~/.local/bin/
+echo 'fastfetch() { if (( $# == 0 )); then omarchy-o; else command fastfetch "$@"; fi; }' >> ~/.bashrc
 while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done < plugins.txt
 
 omarchy pkg drop $(cat pacotes-removidos.txt)

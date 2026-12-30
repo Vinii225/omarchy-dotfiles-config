@@ -1,0 +1,144 @@
+#!/usr/bin/python3 -I
+"""fastfetch with an animated Omarchy O. It plays once, then stays still."""
+import json, math, os, re, shutil, subprocess, sys, termios, time
+
+FULL_WIDTH = 54           # the boxes in o-full.jsonc
+DRAW, SHINE, FPS = 0.8, 0.8, 24
+GAP = 5
+HOME = os.path.expanduser("~")
+CONFIGS = HOME + "/.config/fastfetch/"
+
+
+def layout():
+    """(config, O size in pixels, text rows) that fit this terminal."""
+    columns, height = shutil.get_terminal_size()
+    for name, size, width in (("o-full.jsonc", 32, FULL_WIDTH), ("o.jsonc", 22, 40)):
+        try:
+            with open(CONFIGS + name) as f:
+                rows = max(size // 2, len(json.load(f)["modules"]))
+        except (OSError, ValueError):
+            continue
+        if columns >= size + 2 + GAP + width and height >= rows + 3:
+            return CONFIGS + name, size, rows
+    return CONFIGS + "o.jsonc", 0, 0
+
+
+CONFIG, SIZE, ROWS = layout()
+OUTER, INNER = SIZE * 0.482, SIZE * 0.282
+TOP = (ROWS - SIZE // 2) // 2   # the O sits in the middle of the text
+
+
+def theme():
+    found = {"accent": "#89b4fa", "magenta": "#cba6f7", "background": "#1e1e2e"}
+    try:
+        with open(HOME + "/.local/state/omarchy/current/theme/colors.toml") as f:
+            for key, value in re.findall(r'^(\w+)\s*=\s*"(#[0-9a-fA-F]{6})"', f.read(), re.M):
+                found[key] = value
+    except OSError:
+        pass
+    return [tuple(int(found[k][i:i + 2], 16) for i in (1, 3, 5)) for k in ("accent", "magenta", "background")]
+
+
+def mix(a, b, t):
+    return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+ACCENT, SECOND, BACK = theme()
+PIXELS = {}
+for y in range(SIZE):
+    for x in range(SIZE):
+        dx, dy = x - (SIZE - 1) / 2, y - (SIZE - 1) / 2
+        r = math.hypot(dx, dy)
+        cover = min(1, max(0, OUTER - r + 0.5)) * min(1, max(0, r - INNER + 0.5))
+        if cover > 0.15:
+            # 0 at the top, clockwise to 1; the color runs diagonally
+            turn = (math.atan2(dx, -dy) / math.tau) % 1
+            PIXELS[x, y] = turn, cover, mix(ACCENT, SECOND, (dx + dy) / SIZE / 1.4 + 0.5)
+
+
+def frame(t):
+    """The O at t seconds; None is the finished one."""
+    draw = 1 if t is None else 1 - (1 - min(1, t / DRAW)) ** 2
+    shine = None if t is None or t < DRAW else (t - DRAW) / SHINE
+    shown = {}
+    for at, (turn, cover, color) in PIXELS.items():
+        if turn > draw:
+            continue
+        glow = 0
+        if t is not None and draw < 1:
+            glow = max(0, 1 - (draw - turn) / 0.18)
+        elif shine is not None:
+            glow = max(0, 1 - abs(turn - (shine * 1.4 - 0.2)) / 0.16)
+        shown[at] = mix(BACK, mix(color, (255, 255, 255), glow * 0.75), cover)
+    lines = []
+    for row in range(SIZE // 2):
+        line = "  "
+        for x in range(SIZE):
+            top, low = shown.get((x, row * 2)), shown.get((x, row * 2 + 1))
+            if top and low:
+                line += "\033[38;2;%d;%d;%d;48;2;%d;%d;%dm▀\033[0m" % (top + low)
+            elif top:
+                line += "\033[38;2;%d;%d;%dm▀\033[0m" % top
+            elif low:
+                line += "\033[38;2;%d;%d;%dm▄\033[0m" % low
+            else:
+                line += " "
+        lines.append(line)
+    return lines
+
+
+def align(line):
+    """fastfetch jumps to a screen column after the key; pad with spaces instead."""
+    line = re.sub(r"\033\[\??[0-9;]*[A-FH-Zhl]", "", line)
+    key, jump, value = line.partition("\033[15G")
+    if jump:
+        line = key + " " * (14 - len(re.sub(r"\033\[[0-9;]*m", "", key))) + value
+    return line
+
+
+def main():
+    if not SIZE or not sys.stdout.isatty():
+        os.execvp("fastfetch", ["fastfetch", "-c", CONFIG])
+    info = subprocess.Popen(["fastfetch", "-c", CONFIG, "--pipe", "false"],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, text=True)
+    out, saved = sys.stdout, None
+    if sys.stdin.isatty():
+        saved = termios.tcgetattr(0)
+        quiet = termios.tcgetattr(0)
+        quiet[3] &= ~termios.ECHO
+        termios.tcsetattr(0, termios.TCSANOW, quiet)
+
+    def paint(t):
+        out.write("\033[%dA" % (ROWS - TOP) + "".join("\r" + line + "\n" for line in frame(t)))
+        below = ROWS - TOP - SIZE // 2
+        out.write("\033[%dB\r" % below if below else "")
+        out.flush()
+
+    def write_info():
+        lines = [align(line) for line in info.communicate()[0].rstrip("\n").split("\n")[:ROWS]]
+        out.write("\033[%dA" % ROWS)
+        for i in range(ROWS):
+            out.write("\r\033[%dC%s\033[0m\n" % (SIZE + 2 + GAP, lines[i] if i < len(lines) else ""))
+
+    try:
+        out.write("\033[?25l\033[?7l\n" + "\n" * ROWS)
+        start, written = time.monotonic(), False
+        while (t := time.monotonic() - start) < DRAW + SHINE:
+            paint(t)
+            if not written and info.poll() is not None:
+                write_info()
+                written = True
+            time.sleep(1 / FPS)
+        paint(None)
+        if not written:
+            write_info()
+    except KeyboardInterrupt:
+        info.kill()
+    finally:
+        out.write("\033[0m\033[?7h\033[?25h\n")
+        out.flush()
+        if saved:
+            termios.tcsetattr(0, termios.TCSANOW, saved)
+
+
+main()

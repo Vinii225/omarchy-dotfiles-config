@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "ares.o",
+  "name": "O menu button",
+  "version": "1.0.0",
+  "author": "ares",
+  "description": "The Omarchy menu button, drawn as an O in the theme's accent color",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "O menu button", "description": "Opens the Omarchy menu", "category": "System", "allowMultiple": false, "defaultSection": "left" }
+}
