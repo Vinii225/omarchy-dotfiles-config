@@ -19,8 +19,8 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Firefox descarrega abas quando falta RAM (`firefox/user.js`).
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
-- VS Code como editor padrão e do git, com o tema seguindo o do Omarchy (`hooks/theme-set.d/30-vscode-theme`) e menos extensões que o PC.
-- Tema Last Horizon.
+- VS Code como editor padrão e do git, com o tema seguindo o do Omarchy mesmo sem internet (`hooks/theme-set.d/30-vscode-theme`) e menos extensões que o PC.
+- Tema Hackerman.
 
 ## Restaurar
 
