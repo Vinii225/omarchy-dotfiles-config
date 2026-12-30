@@ -34,3 +34,6 @@ o.bind("SUPER + SHIFT + G", "GitHub", "uwsm-app -- firefox --new-window https://
 
 -- Herdr is not installed.
 hl.unbind("SUPER + CTRL + K")
+
+-- LocalSend is not installed.
+hl.unbind("SUPER + CTRL + S")
