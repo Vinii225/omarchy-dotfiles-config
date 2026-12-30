@@ -7,7 +7,7 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 ## Diferenças para o PC
 
 - Sem animações, blur, sombras, protetor de tela, intros e fundos em vídeo.
-- Sem dock, ditado, web apps, Docker, Postgres, pgAdmin e ferramentas de dev.
+- Sem dock, ditado, web apps, Game Vibes, LocalSend, Docker, Postgres, pgAdmin e ferramentas de dev.
 - Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
 - Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
 - Economia de energia automática na bateria.
@@ -28,6 +28,9 @@ while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done 
 sudo systemctl disable --now docker.socket docker.service cups.path cups.socket cups.service
 omarchy pkg drop $(cat pacotes-removidos.txt)
 omarchy webapp remove all
+rm -f ~/.local/share/applications/"Game Vibes.desktop"
+sudo ufw delete allow 53317/tcp
+sudo ufw delete allow 53317/udp
 omarchy pkg add ttf-cascadia-mono-nerd visual-studio-code-bin spotify discord
 
 omarchy default browser firefox
