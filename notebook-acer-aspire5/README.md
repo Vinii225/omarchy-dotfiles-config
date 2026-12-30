@@ -10,12 +10,15 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Sem dock, ditado, web apps, Game Vibes, LocalSend, Docker, Postgres, pgAdmin e ferramentas de dev.
 - Mesmos plugins da barra, com o system-stats a cada 5s e o Omaplug sem busca automática de updates.
 - Botão de desligar na barra (`ares.shutdown`), que abre o menu do sistema.
+- Botão do menu em forma de O (`ares.o`) e prompt com usuário, pasta e git (`starship.toml`).
+- `fastfetch` com um O animado nas cores do tema (`local/bin/omarchy-o`).
+- 8 áreas de trabalho sempre na barra (`hyprland.lua`).
 - Economia de energia automática na bateria.
 - Firefox descarrega abas quando falta RAM (`firefox/user.js`).
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).
 - Mesma fonte do PC (CaskaydiaMono), mas em tamanho 9, porque a tela usa escala 1,5.
 - VS Code como editor padrão e do git.
-- Tema Vantablack.
+- Tema Last Horizon.
 
 ## Restaurar
 
@@ -23,6 +26,8 @@ Dentro desta pasta:
 
 ```bash
 cp -r config/. ~/.config/
+mkdir -p ~/.local/bin && cp local/bin/* ~/.local/bin/
+echo 'fastfetch() { if (( $# == 0 )); then omarchy-o; else command fastfetch "$@"; fi; }' >> ~/.bashrc
 while read -r id url; do git clone "$url" ~/.config/omarchy/plugins/"$id"; done < plugins.txt
 
 sudo systemctl disable --now docker.socket docker.service cups.path cups.socket cups.service

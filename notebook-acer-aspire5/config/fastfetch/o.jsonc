@@ -1,0 +1,68 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "none"
+  },
+  "display": {
+    "separator": "  ",
+    "disableLinewrap": true,
+    "key": {
+      "width": 15
+    },
+    "color": {
+      "keys": "blue"
+    }
+  },
+  "modules": [
+    {
+      "type": "command",
+      "key": "󰝦  Omarchy",
+      "text": "omarchy-version"
+    },
+    {
+      "type": "title",
+      "key": "󰀄  Usuário",
+      "format": "{user-name}@{host-name}"
+    },
+    {
+      "type": "host",
+      "key": "󰌢  Note",
+      "format": "{name}"
+    },
+    {
+      "type": "cpu",
+      "key": "󰘚  CPU",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "󰍛  RAM"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊  SSD",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "packages",
+      "key": "󰏖  Pacotes",
+      "format": "{all}"
+    },
+    {
+      "type": "command",
+      "key": "󰏘  Tema",
+      "text": "omarchy-theme-current"
+    },
+    {
+      "type": "uptime",
+      "key": "󰥔  Ligado há",
+      "format": "{days}d {hours}h {minutes}min"
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "circle"
+    }
+  ]
+}

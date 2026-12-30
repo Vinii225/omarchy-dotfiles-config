@@ -32,3 +32,8 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
+
+-- Keep 8 workspaces on the laptop panel, so the bar always shows them.
+for i = 1, 8 do
+  hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1", persistent = true })
+end
