@@ -35,3 +35,11 @@ fcitx5-hangul
 fcitx5-mozc
 fcitx5-table-extra
 lazygit
+linux-omarchy-headers
+pi-coding-agent
+crun
+qemu-user-static-binfmt
+asdcontrol
+bolt
+xpadneo
+linux-omarchy-xpadneo
