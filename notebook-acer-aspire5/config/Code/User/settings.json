@@ -1,13 +1,111 @@
-{ "workbench.colorTheme": "Omarchy",
-  "update.mode": "none",
-  "telemetry.telemetryLevel": "off",
-  "editor.minimap.enabled": false,
-  "workbench.enableExperiments": false,
-  "extensions.autoUpdate": false,
-  "git.autofetch": false,
-  "files.watcherExclude": {
-    "**/node_modules/**": true,
-    "**/target/**": true,
-    "**/.git/objects/**": true
-  }
+{
+    // Aparência
+    "workbench.colorTheme": "Everforest Dark",
+    "workbench.colorCustomizations": {
+        "editorIndentGuide.activeBackground1": "#3498db"
+    },
+    "window.density.layout": "compact",
+    "chat.viewSessions.orientation": "stacked",
+
+    // Editor
+    "editor.fontFamily": "'JetBrainsMono Nerd Font', 'Fira Code', 'Courier New', monospace",
+    "editor.fontLigatures": true,
+    "editor.fontSize": 14,
+    "editor.tabSize": 4,
+    "editor.cursorBlinking": "smooth",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": "active",
+    "editor.minimap.enabled": false,
+
+    // Arquivos e git
+    "files.autoSave": "afterDelay",
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/target/**": true,
+        "**/.git/objects/**": true
+    },
+    "explorer.confirmDragAndDrop": false,
+    "explorer.confirmDelete": false,
+    "explorer.confirmPasteNative": false,
+    "git.enableSmartCommit": true,
+    "git.autofetch": false,
+
+    // Atualizações e telemetria (o pacman atualiza o VS Code)
+    "update.mode": "none",
+    "extensions.autoUpdate": false,
+    "telemetry.telemetryLevel": "off",
+    "redhat.telemetry.enabled": false,
+    "workbench.enableExperiments": false,
+
+    // Settings Sync: cada máquina fica com o seu valor nestas opções
+    "settingsSync.ignoredSettings": [
+        "workbench.colorTheme",
+        "editor.minimap.enabled",
+        "files.watcherExclude",
+        "git.autofetch",
+        "update.mode",
+        "extensions.autoUpdate",
+        "telemetry.telemetryLevel",
+        "workbench.enableExperiments"
+    ],
+
+    // Error Lens
+    "errorLens.enabled": true,
+    "errorLens.followCursor": "allLines",
+    "errorLens.fontStyleItalic": true,
+
+    // Auto Rename Tag
+    "auto-rename-tag.activationOnLanguage": ["html", "xml", "javascriptreact", "typescriptreact"],
+
+    // Better Comments
+    "better-comments.multilineComments": true,
+    "better-comments.tags": [
+        {
+            "tag": "info",
+            "color": "#3498db",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": true,
+            "italic": false
+        },
+        {
+            "tag": "todo",
+            "color": "#3498db",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": true,
+            "italic": false
+        }
+    ],
+
+    // Java
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.format.settings.url": "https://raw.githubusercontent.com/google/styleguide/gh-pages/eclipse-java-google-style.xml",
+    "java.completion.importOrder": ["java", "javax", "org", "com"],
+
+    // JavaScript, TypeScript e web
+    "js/ts.experimental.useTsgo": true,
+    "emmet.includeLanguages": {
+        "javascript": "javascriptreact",
+        "typescript": "typescriptreact"
+    },
+    "liveServer.settings.CustomBrowser": null,
+    "liveServer.settings.donotShowInfoMsg": true,
+    "liveServer.settings.donotVerifyTags": true,
+
+    // GitLens
+    "gitlens.currentLine.enabled": true,
+    "gitlens.currentLine.format": "${author, }${date}${ • message|50?}",
+    "gitlens.hovers.enabled": true,
+
+    // Markdown
+    "markdown-preview-enhanced.previewTheme": "github-dark.css",
+    "markdown-preview-enhanced.scrollSync": true,
+
+    // IA
+    "github.copilot.enable": { "*": false },
+    "claudeCode.preferredLocation": "panel"
 }
