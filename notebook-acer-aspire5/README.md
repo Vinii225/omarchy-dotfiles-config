@@ -13,6 +13,7 @@ Intel Comet Lake com vídeo UHD, 8 GB de RAM DDR4, SSD de 240 GB, tela 1080p.
 - Botão do menu em forma de O (`ares.o`) e prompt com usuário, pasta e git (`starship.toml`).
 - `fastfetch` com um O animado nas cores do tema (`local/bin/omarchy-o`).
 - 8 áreas de trabalho sempre na barra (`hyprland.lua`).
+- Mouse e touchpad sem aceleração (`input.lua`).
 - Economia de energia automática na bateria.
 - Firefox descarrega abas quando falta RAM (`firefox/user.js`).
 - Spotify e Discord nativos (`Super + Shift + M` e `Super + Shift + D`).

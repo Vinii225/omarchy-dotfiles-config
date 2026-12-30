@@ -72,3 +72,6 @@
 
 -- Caps Lock works as a normal Caps Lock (no compose key).
 hl.config({ input = { kb_options = "" } })
+
+-- No pointer acceleration, on mice and the touchpad.
+hl.config({ input = { accel_profile = "flat" } })
