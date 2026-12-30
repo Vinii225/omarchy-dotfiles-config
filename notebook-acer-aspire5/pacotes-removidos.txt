@@ -53,3 +53,5 @@ tree-sitter-cli
 usage
 neovim
 omarchy-nvim
+localsend
+gliff
